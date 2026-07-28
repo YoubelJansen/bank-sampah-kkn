@@ -95,29 +95,55 @@ export default function DashboardPage() {
     }
   }
 
-  if (loading) return <div className="text-center mt-20 text-gray-500">Memuat data...</div>
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0c6b57] flex flex-col items-center justify-center text-white">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mb-4"></div>
+        <p className="font-bold text-sm">Memuat data warga...</p>
+      </div>
+    );
+  }
+  
   if (!user) return null
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-10">
+    <main className="min-h-screen bg-gray-50 pb-20 font-sans">
       
-      {/* Header Profile */}
-      <div className="bg-green-600 text-white p-6 shadow-md rounded-b-3xl max-w-md mx-auto">
-        <h1 className="text-2xl font-bold">Halo, Warga! 👋</h1>
-        <p className="text-green-100 mt-1">Mari setor sampahmu hari ini.</p>
+      {/* Header Profile ala Fintech */}
+      <div className="bg-[#0c6b57] text-white pt-10 pb-24 px-6 rounded-b-[2rem] relative shadow-md">
+        <div className="max-w-md mx-auto">
+          <h1 className="text-2xl font-bold tracking-wide">Halo, Warga! 👋</h1>
+          <p className="text-sm font-medium opacity-90 mt-1">Mari setor sampahmu hari ini dan kumpulkan poinnya.</p>
+        </div>
+        
+        {/* Dekorasi Background */}
+        <div className="absolute bottom-6 left-0 w-full px-6 flex items-end gap-2 opacity-20 h-16 pointer-events-none">
+          <div className="w-1/6 bg-white h-[40%] rounded-t-sm"></div>
+          <div className="w-1/6 bg-white h-[70%] rounded-t-sm"></div>
+          <div className="w-1/6 bg-white h-[50%] rounded-t-sm"></div>
+          <div className="w-1/6 bg-white h-[90%] rounded-t-sm"></div>
+          <div className="w-1/6 bg-white h-[60%] rounded-t-sm"></div>
+          <div className="w-1/6 bg-white h-[100%] rounded-t-sm"></div>
+        </div>
       </div>
 
-      <div className="max-w-md mx-auto mt-6 px-4">
-        <div className="bg-white rounded-2xl shadow-sm p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4 border-b pb-2">Form Setoran</h2>
+      {/* Form Setoran (Melayang di atas Header) */}
+      <div className="px-6 -mt-14 relative z-10 max-w-md mx-auto">
+        <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
+          <div className="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+            <div className="bg-emerald-100 w-10 h-10 rounded-xl flex items-center justify-center text-emerald-600">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-6 h-6"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" /></svg>
+            </div>
+            <h2 className="text-lg font-bold text-gray-800">Form Setoran</h2>
+          </div>
           
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Jenis Sampah</label>
+              <label className="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">Jenis Sampah</label>
               <select 
                 value={jenisSampah}
                 onChange={(e) => setJenisSampah(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg p-2.5 text-gray-900 focus:ring-green-500 focus:border-green-500"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0c6b57] text-sm font-medium text-gray-800 bg-white"
               >
                 <option value="Plastik">Plastik (Botol, Gelas)</option>
                 <option value="Kardus">Kardus / Kertas</option>
@@ -127,83 +153,90 @@ export default function DashboardPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">📸 Foto Tumpukan Sampah</label>
+              <label className="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">📸 Foto Tumpukan Sampah</label>
               <input 
                 type="file" 
                 accept="image/*" 
                 capture="environment" 
                 onChange={(e) => setFotoSampah(e.target.files?.[0] || null)}
-                className="w-full border border-gray-300 rounded-lg p-2 text-sm text-gray-900 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100"
+                className="w-full border border-gray-200 rounded-xl p-2 text-sm text-gray-800 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0c6b57]/10 file:text-[#0c6b57] hover:file:bg-[#0c6b57]/20 transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">⚖️ Foto Angka Timbangan</label>
+              <label className="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">⚖️ Foto Angka Timbangan</label>
               <input 
                 type="file" 
                 accept="image/*" 
                 capture="environment" 
                 onChange={(e) => setFotoTimbangan(e.target.files?.[0] || null)}
-                className="w-full border border-gray-300 rounded-lg p-2 text-sm text-gray-900 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100"
+                className="w-full border border-gray-200 rounded-xl p-2 text-sm text-gray-800 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0c6b57]/10 file:text-[#0c6b57] hover:file:bg-[#0c6b57]/20 transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Berat Sesuai Timbangan (Kg)</label>
-              <div className="relative">
+              <label className="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">Berat Sesuai Timbangan (Kg)</label>
+              <div className="relative flex items-center">
                 <input 
                   type="number" 
                   step="0.1" 
                   placeholder="Misal: 2.5"
                   value={berat}
                   onChange={(e) => setBerat(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg p-2.5 text-gray-900 focus:ring-green-500 focus:border-green-500"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0c6b57] text-sm font-medium text-gray-800"
                 />
-                <span className="absolute right-4 top-2.5 text-gray-500">Kg</span>
+                <span className="absolute right-4 font-bold text-gray-400">Kg</span>
               </div>
             </div>
 
             <button 
               type="submit" 
               disabled={isSubmitting}
-              className={`w-full py-3 px-4 rounded-xl text-white font-bold transition-all ${isSubmitting ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700 shadow-lg hover:shadow-xl'}`}
+              className="w-full bg-[#0c6b57] text-white py-3.5 rounded-xl font-bold mt-4 hover:bg-[#095947] transition-all disabled:opacity-70 flex justify-center items-center shadow-md"
             >
-              {isSubmitting ? 'Mengunggah Data...' : '🚀 Kirim Setoran'}
+              {isSubmitting ? (
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              ) : (
+                '🚀 Kirim Setoran'
+              )}
             </button>
           </form>
         </div>
         
         <button 
           onClick={async () => { await supabase.auth.signOut(); router.push('/login'); }}
-          className="mt-6 w-full text-center text-sm font-bold text-red-500 hover:underline"
+          className="mt-8 w-full text-center text-sm font-bold text-red-500 hover:text-red-600 transition-colors"
         >
           Keluar dari Akun
         </button>
       </div>
 
-      {/* MODAL POP-UP */}
+      {/* MODAL POP-UP (Background Blur & Redirect) */}
       {showSuccessModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center transform transition-all">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm transition-opacity">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-in zoom-in-95 duration-200">
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
               <span className="text-3xl">🎉</span>
             </div>
             
             <h3 className="text-xl font-extrabold text-gray-900 mb-2">Setoran Berhasil!</h3>
-            <p className="text-gray-600 mb-6 leading-relaxed">
-              Terima kasih sudah datang ke bank sampah kami, silakan datang kembali lain hari.
+            <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+              Terima kasih sudah datang ke bank sampah kami. Poin Anda akan segera masuk setelah divalidasi admin.
             </p>
             
             <button
-              onClick={() => setShowSuccessModal(false)}
-              className="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-xl hover:bg-green-700 transition-colors shadow-md"
+              onClick={() => {
+                // SILAKAN GANTI URL DI BAWAH INI DENGAN LINK VERCEL DASHBOARD USER 2 ANDA
+                window.location.href = 'https://bank-sampah-user.vercel.app/'
+              }}
+              className="w-full bg-[#0c6b57] text-white font-bold py-3 px-4 rounded-xl hover:bg-[#095947] transition-colors shadow-md"
             >
-              Tutup & Kembali
+              Lihat Poin Saya
             </button>
           </div>
         </div>
       )}
 
-    </div>
+    </main>
   )
 }
